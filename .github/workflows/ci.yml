@@ -33,6 +33,11 @@ jobs:
         run: |
           node --check app.js
           node --check server.js
-
+      
+      - name: Build container image
+        run: |
+          docker build \
+            -t nodejs-container-deployment:${{ github.sha }} \
+            .
       - name: Build completed
         run: echo "Backend CI completed successfully!"
